@@ -527,7 +527,9 @@
       <div style="margin-bottom: 24px;">
         <h3>${p.title}</h3>
         <div class="passage">${p.text}</div>
-        ${p.qs.map((q, qi) => `
+        ${p.qs.map((q, qi) => {
+          shuffleQuestionOptions(q);
+          return `
           <div class="q-item">
             <strong>Question ${q.q}</strong>
             <div class="options">
@@ -540,11 +542,10 @@
             </div>
             <div class="feedback" id="gap-exp-${pi}-${qi}" style="display:none; color:#1e40af; background:#eff6ff; padding:6px 10px; border-radius:6px; margin-top:6px;"></div>
           </div>
-        `).join('')}
+        `}).join('')}
       </div>
     `).join('');
   }
-
   function checkGap() {
     let score = 0, total = 0;
     gapPassages.forEach((p, pi) => {
