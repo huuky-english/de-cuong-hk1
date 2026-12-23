@@ -252,16 +252,113 @@
     document.getElementById('wf-result').style.display = 'none';
   }
 
-  // DATA: ARRANGEMENT (8 câu)
+ // DATA: ARRANGEMENT (8 câu)
   const arrData = [
-    { q: "Question 1: Dear Sam, a. Last weekend, our class joined an online workshop on global warming and energy saving. b. The speaker explained how small habits, like turning off lights, can reduce emissions over time. c. I was glad to read your post about students taking action on climate change. d. We also planned a school campaign to encourage students to bring reusable bottles. e. Hope we can share more ideas soon. Best wishes, Nam", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"], ans: 3 },
-    { q: "Question 2: a. These efforts include saving electricity, reducing daily waste, and using public transport more often. b. As a result, greenhouse gas emissions can gradually decrease over time. c. Many local communities are promoting greener lifestyles to protect the climate. d. This shows that personal choices can make a real difference in addressing global warming. e. Encouraged by schools, families are also learning to choose products that create less pollution.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 1 },
-    { q: "Question 3: Dear Emma, a. I was happy to hear about your environmental project at school. b. Last week, our class joined a climate awareness workshop online. c. I recently read your post about global warming and student action. d. It helped us learn how small actions can reduce energy waste. e. Hope we can exchange more ideas on green living soon. Best wishes, Linh", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"], ans: 3 },
-    { q: "Question 4: a. These actions include saving electricity and reducing daily waste. b. As a result, greenhouse gas emissions can be reduced over time. c. Many individuals are changing their lifestyles to protect the climate. d. This shows that personal choices matter in addressing global warming. e. Such efforts are encouraged by schools and local communities.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 1 },
-    { q: "Question 5: Dear Emma, a. Many ASEAN schools are now using virtual classrooms to connect students across the region. b. I’m really impressed by your idea for a project on digital learning. c. Last week, I joined an online workshop with friends from Thailand and Indonesia. d. It showed me how technology can make lessons more interactive and exciting. e. Hope your group presentation turns out great! Best regards, Linh", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – d – b – e"], ans: 0 },
-    { q: "Question 6: a. This progress demonstrates ASEAN’s long-term commitment to improving the quality of life for its people. b. These projects focus on digital transport, green energy, and more efficient public services. c. As a result, many cities are gradually becoming safer, cleaner, and more convenient for daily life. d. Vietnam has actively joined ASEAN programmes that aim to build smart and sustainable cities. e. As countries exchange data and technical experience, regional urban challenges become easier to address.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 3 },
-    { q: "Question 7: Hi Gemma, a. It's really exciting to try cooking new dishes from Asia, but I'm a bit busy right now, so I'm focusing on perfecting my Italian pasta dishes for now. b. But it was fun to read through the recipes. c. Thanks also for the tip about the food blogs with authentic Asian recipes — they're way better than the ones I've been following. d. Thanks so much for the Asian recipe book you sent me last week. e. You know, we should cook together sometime. What do you think? Write back soon. Billy", opts: ["d-b-a-c-e", "d-a-b-c-e", "a-d-b-c-e", "a-c-d-b-e"], ans: 0 },
-    { q: "Question 8: a. Strong communication skills are also essential, as they allow leaders to explain ideas clearly and motivate others. b. Therefore, developing leadership skills is necessary for success in both personal life and professional careers. c. A good leader can plan carefully and guide a team toward achieving goals. d. In addition, leaders must be flexible and open to new solutions, since unexpected situations often occur. e. In today’s fast-changing world, leadership skills are very important because they help people manage challenges effectively.", opts: ["c – b – a – e – d", "c – a – b – e – d", "e – d – c – a – b", "e – c – a – d – b"], ans: 3 }
+    {
+      num: "Question 1:",
+      lines: [
+        "Dear Sam,",
+        "a. Last weekend, our class joined an online workshop on global warming and energy saving.",
+        "b. The speaker explained how small habits, like turning off lights, can reduce emissions over time.",
+        "c. I was glad to read your post about students taking action on climate change.",
+        "d. We also planned a school campaign to encourage students to bring reusable bottles.",
+        "e. Hope we can share more ideas soon.",
+        "Best wishes, Nam"
+      ],
+      opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"],
+      ans: 3
+    },
+    {
+      num: "Question 2:",
+      lines: [
+        "a. These efforts include saving electricity, reducing daily waste, and using public transport more often.",
+        "b. As a result, greenhouse gas emissions can gradually decrease over time.",
+        "c. Many local communities are promoting greener lifestyles to protect the climate.",
+        "d. This shows that personal choices can make a real difference in addressing global warming.",
+        "e. Encouraged by schools, families are also learning to choose products that create less pollution."
+      ],
+      opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"],
+      ans: 1
+    },
+    {
+      num: "Question 3:",
+      lines: [
+        "Dear Emma,",
+        "a. I was happy to hear about your environmental project at school.",
+        "b. Last week, our class joined a climate awareness workshop online.",
+        "c. I recently read your post about global warming and student action.",
+        "d. It helped us learn how small actions can reduce energy waste.",
+        "e. Hope we can exchange more ideas on green living soon.",
+        "Best wishes, Linh"
+      ],
+      opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"],
+      ans: 3
+    },
+    {
+      num: "Question 4:",
+      lines: [
+        "a. These actions include saving electricity and reducing daily waste.",
+        "b. As a result, greenhouse gas emissions can be reduced over time.",
+        "c. Many individuals are changing their lifestyles to protect the climate.",
+        "d. This shows that personal choices matter in addressing global warming.",
+        "e. Such efforts are encouraged by schools and local communities."
+      ],
+      opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"],
+      ans: 1
+    },
+    {
+      num: "Question 5:",
+      lines: [
+        "Dear Emma,",
+        "a. Many ASEAN schools are now using virtual classrooms to connect students across the region.",
+        "b. I’m really impressed by your idea for a project on digital learning.",
+        "c. Last week, I joined an online workshop with friends from Thailand and Indonesia.",
+        "d. It showed me how technology can make lessons more interactive and exciting.",
+        "e. Hope your group presentation turns out great!",
+        "Best regards, Linh"
+      ],
+      opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – d – b – e"],
+      ans: 0
+    },
+    {
+      num: "Question 6:",
+      lines: [
+        "a. This progress demonstrates ASEAN’s long-term commitment to improving the quality of life for its people.",
+        "b. These projects focus on digital transport, green energy, and more efficient public services.",
+        "c. As a result, many cities are gradually becoming safer, cleaner, and more convenient for daily life.",
+        "d. Vietnam has actively joined ASEAN programmes that aim to build smart and sustainable cities.",
+        "e. As countries exchange data and technical experience, regional urban challenges become easier to address."
+      ],
+      opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"],
+      ans: 3
+    },
+    {
+      num: "Question 7:",
+      lines: [
+        "Hi Gemma,",
+        "a. It's really exciting to try cooking new dishes from Asia, but I'm a bit busy right now, so I'm focusing on perfecting my Italian pasta dishes for now.",
+        "b. But it was fun to read through the recipes.",
+        "c. Thanks also for the tip about the food blogs with authentic Asian recipes — they're way better than the ones I've been following.",
+        "d. Thanks so much for the Asian recipe book you sent me last week.",
+        "e. You know, we should cook together sometime. What do you think?",
+        "Write back soon.",
+        "Billy"
+      ],
+      opts: ["d-b-a-c-e", "d-a-b-c-e", "a-d-b-c-e", "a-c-d-b-e"],
+      ans: 0
+    },
+    {
+      num: "Question 8:",
+      lines: [
+        "a. Strong communication skills are also essential, as they allow leaders to explain ideas clearly and motivate others.",
+        "b. Therefore, developing leadership skills is necessary for success in both personal life and professional careers.",
+        "c. A good leader can plan carefully and guide a team toward achieving goals.",
+        "d. In addition, leaders must be flexible and open to new solutions, since unexpected situations often occur.",
+        "e. In today’s fast-changing world, leadership skills are very important because they help people manage challenges effectively."
+      ],
+      opts: ["c – b – a – e – d", "c – a – b – e – d", "e – d – c – a – b", "e – c – a – d – b"],
+      ans: 3
+    }
   ];
 
   const letters = ['A', 'B', 'C', 'D'];
@@ -271,7 +368,10 @@
     const c = document.getElementById(containerId);
     c.innerHTML = data.map((item, i) => `
       <div class="q-item">
-        <div><strong>${item.q}</strong></div>
+        <div><strong>${item.num}</strong></div>
+        <div style="margin: 6px 0 10px 12px; font-weight: normal;">
+          ${item.lines.map(line => `<div style="margin-bottom: 3px;">${line}</div>`).join('')}
+        </div>
         <div class="options">
           ${item.opts.map((opt, j) => `
             <label class="opt-label" id="${prefix}-lbl-${i}-${j}">
