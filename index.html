@@ -385,13 +385,14 @@
   }
 
   function renderMCQ(containerId, prefix, data, resId) {
+    shuffleArray(data); // Đảo thứ tự câu hỏi mỗi lần mở/làm lại
     document.getElementById(resId).style.display = 'none';
     const c = document.getElementById(containerId);
     c.innerHTML = data.map((item, i) => {
       shuffleQuestionOptions(item);
       return `
       <div class="q-item">
-        <div><strong>${item.num}</strong></div>
+        <div><strong>Question ${i + 1}:</strong></div>
         <div style="margin: 6px 0 10px 12px; font-weight: normal;">
           ${item.lines.map(line => `<div style="margin-bottom: 3px;">${line}</div>`).join('')}
         </div>
