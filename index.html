@@ -404,102 +404,102 @@
     res.textContent = `Kết quả: ${score} / ${data.length} câu đúng (${((score/data.length)*10).toFixed(1)} điểm)`;
   }
 
-  // DATA: GAP FILL (8 bài)
+// DATA: GAP FILL (8 bài) - Đã bổ sung giải thích tiếng Việt
   const gapPassages = [
     {
       title: "Passage 1: Life in South Korea",
       text: "Life in South Korea is a fascinating blend of modern technology and traditional culture. The country is known for its (1)______, where cities like Seoul are bustling with people. In recent years, there has been a growing interest in Korean culture globally, thanks to K-pop, Korean dramas, and cuisine. (2)______ in a café, enjoying a cup of (3)______ tea, you can feel the harmony between old and new. South Koreans place great importance on education, and students often spend long hours preparing for exams. I hope (4)______ South Korea someday to explore its rich history and vibrant cities. Last week, I (5)______ a decision to study Korean, believing it will help me better understand the culture. Many people move to Seoul (6)______ better job opportunities, increasing the competition.",
       qs: [
-        { q: "1.", opts: ["life fast-paced urban", "fast-paced life urban", "urban life fast-paced", "fast-paced urban life"], ans: 3 },
-        { q: "2.", opts: ["To sit", "Sat", "Sitting", "Sit"], ans: 2 },
-        { q: "3.", opts: ["traditional", "tradition", "traditionally", "traditions"], ans: 0 },
-        { q: "4.", opts: ["visiting", "to visit", "visit", "to visiting"], ans: 1 },
-        { q: "5.", opts: ["have made", "make", "made", "will make"], ans: 2 },
-        { q: "6.", opts: ["for", "from", "by", "on"], ans: 0 }
+        { q: "1.", opts: ["life fast-paced urban", "fast-paced life urban", "urban life fast-paced", "fast-paced urban life"], ans: 3, exp: "Trật tự cụm danh từ: tính từ (fast-paced: nhịp độ nhanh) + tính từ (urban: đô thị) + danh từ chính (life: cuộc sống)." },
+        { q: "2.", opts: ["To sit", "Sat", "Sitting", "Sit"], ans: 2, exp: "Mệnh đề hiện tại phân từ (V-ing) mang nghĩa chủ động: 'Sitting in a café...' (Ngồi trong một quán cà phê...)." },
+        { q: "3.", opts: ["traditional", "tradition", "traditionally", "traditions"], ans: 0, exp: "Trước danh từ 'tea' (trà) cần một tính từ: 'traditional' (truyền thống)." },
+        { q: "4.", opts: ["visiting", "to visit", "visit", "to visiting"], ans: 1, exp: "Cấu trúc: hope + to V (hy vọng làm gì)." },
+        { q: "5.", opts: ["have made", "make", "made", "will make"], ans: 2, exp: "Dấu hiệu 'Last week' (tuần trước) → chia thì Quá khứ đơn (made). Cụm 'make a decision': đưa ra quyết định." },
+        { q: "6.", opts: ["for", "from", "by", "on"], ans: 0, exp: "Giới từ 'for' chỉ mục đích: 'for better job opportunities' (vì/để tìm kiếm cơ hội việc làm tốt hơn)." }
       ]
     },
     {
       title: "Passage 2: Life in Singapore",
       text: "Life in Singapore is a remarkable mix of green spaces and modern skyscrapers. The city-state is famous for its (1)______, where clean streets are lined with tropical trees. In recent years, there has been a growing interest in Singaporean tourism globally, thanks to its gardens, food centers, and safety. (2)______ through Marina Bay, admiring the glowing skyline (3)______ night, you can feel the harmony between nature and technology. Residents place great value on discipline, and local students often spend long hours preparing for national exams. I want (4)______ Singapore next year to explore its diverse neighborhoods. Every morning, my uncle (5)______ a habit of jogging around the park to stay healthy. Many young workers move there for international career opportunities in a (6)______ environment.",
       qs: [
-        { q: "1.", opts: ["life peaceful urban", "peaceful urban life", "urban life peaceful", "peaceful life urban"], ans: 1 },
-        { q: "2.", opts: ["To walk", "Walked", "Walking", "Walk"], ans: 2 },
-        { q: "3.", opts: ["on", "at", "from", "by"], ans: 1 },
-        { q: "4.", opts: ["visiting", "visit", "to visiting", "to visit"], ans: 3 },
-        { q: "5.", opts: ["makes", "made", "make", "making"], ans: 0 },
-        { q: "6.", opts: ["innovate", "innovation", "innovative", "innovatively"], ans: 2 }
+        { q: "1.", opts: ["life peaceful urban", "peaceful urban life", "urban life peaceful", "peaceful life urban"], ans: 1, exp: "Trật tự cụm danh từ: peaceful (yên bình) + urban (đô thị) + life (cuộc sống)." },
+        { q: "2.", opts: ["To walk", "Walked", "Walking", "Walk"], ans: 2, exp: "Mệnh đề hiện tại phân từ (V-ing) mang nghĩa chủ động: 'Walking through Marina Bay...' (Đi bộ qua vịnh Marina...)." },
+        { q: "3.", opts: ["on", "at", "from", "by"], ans: 1, exp: "Cụm giới từ cố định: 'at night' (vào ban đêm)." },
+        { q: "4.", opts: ["visiting", "visit", "to visiting", "to visit"], ans: 3, exp: "Cấu trúc: want + to V (muốn làm gì)." },
+        { q: "5.", opts: ["makes", "made", "make", "making"], ans: 0, exp: "Dấu hiệu 'Every morning' (mỗi sáng) + chủ ngữ số ít 'my uncle' → thì Hiện tại đơn (makes)." },
+        { q: "6.", opts: ["innovate", "innovation", "innovative", "innovatively"], ans: 2, exp: "Trước danh từ 'environment' (môi trường) cần tính từ: 'innovative' (sáng tạo, đổi mới)." }
       ]
     },
     {
       title: "Passage 3: Green Living in Viet Nam",
       text: "Green living in Viet Nam is becoming a meaningful trend among teenagers and urban families. Many coastal towns are known for their (1)______, where bamboo bags and glass bottles are widely used. In recent years, there has been a growing interest in climate action locally, thanks to school clubs, media campaigns, and youth projects. (2)______ in solar-powered classrooms, students can enjoy cooler spaces while cutting down on electricity bills. Vietnamese youth place great importance (3)______ protecting nature, and volunteers often spend weekends cleaning local beaches. They should avoid (4)______ single-use plastics during outdoor festivals. Last Sunday, our class (5)______ a decision to plant fifty mangrove trees. Many students join eco-clubs for a cleaner and more (6)______ future for their hometowns.",
       qs: [
-        { q: "1.", opts: ["communities eco-friendly coastal", "coastal communities eco-friendly", "eco-friendly coastal communities", "eco-friendly communities coastal"], ans: 2 },
-        { q: "2.", opts: ["Built", "Building", "To build", "Build"], ans: 0 },
-        { q: "3.", opts: ["on", "with", "of", "at"], ans: 0 },
-        { q: "4.", opts: ["to use", "use", "using", "to using"], ans: 2 },
-        { q: "5.", opts: ["make", "makes", "made", "making"], ans: 2 },
-        { q: "6.", opts: ["sustain", "sustainability", "sustainably", "sustainable"], ans: 3 }
+        { q: "1.", opts: ["communities eco-friendly coastal", "coastal communities eco-friendly", "eco-friendly coastal communities", "eco-friendly communities coastal"], ans: 2, exp: "Trật tự cụm danh từ: eco-friendly (thân thiện môi trường) + coastal (ven biển) + communities (cộng đồng)." },
+        { q: "2.", opts: ["Built", "Building", "To build", "Build"], ans: 0, exp: "Mệnh đề quá khứ phân từ (V3/ed) mang nghĩa bị động: 'Built' (Được xây dựng trong các lớp học năng lượng mặt trời)." },
+        { q: "3.", opts: ["on", "with", "of", "at"], ans: 0, exp: "Cụm từ cố định: 'place great importance on sth' (đặt nặng tầm quan trọng lên việc gì)." },
+        { q: "4.", opts: ["to use", "use", "using", "to using"], ans: 2, exp: "Cấu trúc: avoid + V-ing (tránh làm gì)." },
+        { q: "5.", opts: ["make", "makes", "made", "making"], ans: 2, exp: "Dấu hiệu 'Last Sunday' (Chủ nhật tuần trước) → chia thì Quá khứ đơn (made)." },
+        { q: "6.", opts: ["sustain", "sustainability", "sustainably", "sustainable"], ans: 3, exp: "Song song với tính từ 'cleaner' và trước danh từ 'future' cần tính từ: 'sustainable' (bền vững)." }
       ]
     },
     {
       title: "Passage 4: Traditional Festivals in Thailand",
       text: "Traditional festivals in Thailand are a lively blend of ancient beliefs and modern celebrations. The country is well known for its (1)______, where colorful lanterns and joyful parades fill the streets. In recent years, there has been a growing interest in Thai culture globally, thanks to Songkran, street food, and hospitality. (2)______ in the evening breeze, watching floating lanterns rise into the sky, you can sense the peace of the moment. Local people place great importance on family bonds, and younger generations often spend holidays visiting elder relatives. Tourists always enjoy (3)______ local markets to taste fresh tropical fruits. Every April, Thailand (4)______ thousands of international guests for the water festival. Many travelers fly (5)______ Bangkok for authentic cultural experiences and (6)______ memories.",
       qs: [
-        { q: "1.", opts: ["cultural vibrant festivals", "vibrant cultural festivals", "festivals vibrant cultural", "vibrant festivals cultural"], ans: 1 },
-        { q: "2.", opts: ["Standing", "Stood", "To stand", "Stand"], ans: 0 },
-        { q: "3.", opts: ["to explore", "explore", "to exploring", "exploring"], ans: 3 },
-        { q: "4.", opts: ["welcomed", "welcome", "welcomes", "welcoming"], ans: 2 },
-        { q: "5.", opts: ["from", "on", "to", "by"], ans: 2 },
-        { q: "6.", opts: ["forget", "forgetful", "unforgettably", "unforgettable"], ans: 3 }
+        { q: "1.", opts: ["cultural vibrant festivals", "vibrant cultural festivals", "festivals vibrant cultural", "vibrant festivals cultural"], ans: 1, exp: "Trật tự cụm danh từ: vibrant (sôi động) + cultural (văn hóa) + festivals (lễ hội)." },
+        { q: "2.", opts: ["Standing", "Stood", "To stand", "Stand"], ans: 0, exp: "Mệnh đề hiện tại phân từ (V-ing) mang nghĩa chủ động: 'Standing in the evening breeze...' (Đứng trong làn gió chiều...)." },
+        { q: "3.", opts: ["to explore", "explore", "to exploring", "exploring"], ans: 3, exp: "Cấu trúc: enjoy + V-ing (thích làm gì)." },
+        { q: "4.", opts: ["welcomed", "welcome", "welcomes", "welcoming"], ans: 2, exp: "Dấu hiệu 'Every April' (mỗi tháng 4) + chủ ngữ số ít 'Thailand' → Hiện tại đơn (welcomes)." },
+        { q: "5.", opts: ["from", "on", "to", "by"], ans: 2, exp: "Cấu trúc: fly to + địa điểm (bay đến đâu)." },
+        { q: "6.", opts: ["forget", "forgetful", "unforgettably", "unforgettable"], ans: 3, exp: "Trước danh từ 'memories' (kỷ niệm) cần tính từ mang nghĩa tích cực: 'unforgettable' (khó quên)." }
       ]
     },
     {
       title: "Leaflet 5: BUILDING A ZERO-CARBON FUTURE",
       text: "(7) ______ the serious threats of rising sea levels and extreme weather, governments across Southeast Asia are taking urgent action to protect coastal communities. Local youth groups have also (8) ______ practical workshops on solar energy and waste sorting to engage high school students. The (9) ______ of households switching to renewable energy sources has grown steadily over the past five years, helping lower urban carbon emissions. (10) ______ city dwellers who cannot install solar panels on their roofs can still save electricity by using energy-saving appliances and public transport. Climate change is no longer a distant (11) ______; it is already damaging rice crops and freshwater supplies across the Mekong Delta. Working together with a strong sense of (12) ______ is the only way to secure a clean and liveable planet for future generations.",
       qs: [
-        { q: "7.", opts: ["In spite of", "In view of", "On behalf of", "Instead of"], ans: 1 },
-        { q: "8.", opts: ["set up", "given off", "run out", "turned down"], ans: 0 },
-        { q: "9.", opts: ["amount", "level", "number", "quality"], ans: 2 },
-        { q: "10.", opts: ["Another", "Every", "Much", "Many"], ans: 3 },
-        { q: "11.", opts: ["habitat", "pollutant", "footprint", "threat"], ans: 3 },
-        { q: "12.", opts: ["emission", "consequence", "responsibility", "deforestation"], ans: 2 }
+        { q: "7.", opts: ["In spite of", "In view of", "On behalf of", "Instead of"], ans: 1, exp: "'In view of': xét đến / trước (những mối đe dọa nghiêm trọng của mực nước biển dâng...)." },
+        { q: "8.", opts: ["set up", "given off", "run out", "turned down"], ans: 0, exp: "'set up': thành lập, tổ chức (các buổi hội thảo thực tế)." },
+        { q: "9.", opts: ["amount", "level", "number", "quality"], ans: 2, exp: "'The number of + N số nhiều': số lượng các hộ gia đình (households đếm được)." },
+        { q: "10.", opts: ["Another", "Every", "Much", "Many"], ans: 3, exp: "'Many + N số nhiều đếm được' (Many city dwellers: nhiều cư dân thành phố)." },
+        { q: "11.", opts: ["habitat", "pollutant", "footprint", "threat"], ans: 3, exp: "'threat': mối đe dọa (biến đổi khí hậu không còn là mối đe dọa xa vời)." },
+        { q: "12.", opts: ["emission", "consequence", "responsibility", "deforestation"], ans: 2, exp: "'sense of responsibility': tinh thần trách nhiệm." }
       ]
     },
     {
       title: "Leaflet 6: JOIN THE ASEAN YOUTH VOLUNTEER PROGRAMME",
       text: "(7) ______ regional youth cooperation, the ASEAN Youth Volunteer Programme welcomes active students from all ten member states every year. During the two-week camp, young leaders will (8) ______ community projects that support rural education and local heritage conservation. A large (9) ______ of cultural activities, including traditional bamboo dancing and folk music workshops, will be organized to strengthen friendship. (10) ______ participant is encouraged to share their country’s unique customs while learning to respect regional diversity. Taking part in this exchange programme is a valuable (11) ______ to develop leadership and teamwork skills. Together, we can build lasting bonds and promote mutual (12) ______ across Southeast Asia.",
       qs: [
-        { q: "7.", opts: ["In spite of", "Thanks to", "Instead of", "On account of"], ans: 1 },
-        { q: "8.", opts: ["carry out", "give off", "run out", "turn off"], ans: 0 },
-        { q: "9.", opts: ["amount", "number", "level", "little"], ans: 1 },
-        { q: "10.", opts: ["Many", "Other", "Each", "Some"], ans: 2 },
-        { q: "11.", opts: ["pollutant", "opportunity", "emission", "consequence"], ans: 1 },
-        { q: "12.", opts: ["understanding", "deforestation", "erosion", "footprint"], ans: 0 }
+        { q: "7.", opts: ["In spite of", "Thanks to", "Instead of", "On account of"], ans: 1, exp: "'Thanks to': nhờ vào (sự hợp tác thanh niên khu vực)." },
+        { q: "8.", opts: ["carry out", "give off", "run out", "turn off"], ans: 0, exp: "'carry out': thực hiện, tiến hành (các dự án cộng đồng)." },
+        { q: "9.", opts: ["amount", "number", "level", "little"], ans: 1, exp: "'A large number of + N số nhiều đếm được' (cultural activities)." },
+        { q: "10.", opts: ["Many", "Other", "Each", "Some"], ans: 2, exp: "'Each + N số ít' (Each participant: mỗi người tham gia)." },
+        { q: "11.", opts: ["pollutant", "opportunity", "emission", "consequence"], ans: 1, exp: "'opportunity': cơ hội (một cơ hội quý giá để phát triển kỹ năng)." },
+        { q: "12.", opts: ["understanding", "deforestation", "erosion", "footprint"], ans: 0, exp: "'mutual understanding': sự thấu hiểu lẫn nhau." }
       ]
     },
     {
       title: "Leaflet 7: CELEBRATING ASEAN CULTURAL DIVERSITY",
       text: "(7) ______ the differences in language and traditions, ASEAN nations share a common vision of peace, harmony, and sustainable development. This autumn, our school will (8) ______ a regional cultural festival to celebrate Viet Nam’s active role in the community. A large (9) ______ of international delegates and high school students are expected to join the live performances and food stalls. (10) ______ of the traditional art forms, such as shadow puppetry from Indonesia and water puppetry from Viet Nam, will be introduced on the main stage. Attending this vibrant event offers young people a rare (11) ______ to step out of their comfort zone and make global friends. By working together, we help strengthen regional (12) ______ for a brighter future.",
       qs: [
-        { q: "7.", opts: ["Because of", "Thanks to", "Despite", "In view of"], ans: 2 },
-        { q: "8.", opts: ["put on", "put out", "take in", "cut down"], ans: 0 },
-        { q: "9.", opts: ["number", "amount", "quality", "percentage"], ans: 0 },
-        { q: "10.", opts: ["Every", "Much", "Another", "Several"], ans: 3 },
-        { q: "11.", opts: ["standard", "chance", "threat", "waste"], ans: 1 },
-        { q: "12.", opts: ["solidarity", "pollution", "drought", "soot"], ans: 0 }
+        { q: "7.", opts: ["Because of", "Thanks to", "Despite", "In view of"], ans: 2, exp: "'Despite': mặc dù (mặc dù có sự khác biệt về ngôn ngữ và truyền thống...)." },
+        { q: "8.", opts: ["put on", "put out", "take in", "cut down"], ans: 0, exp: "'put on': tổ chức (một lễ hội văn hóa khu vực)." },
+        { q: "9.", opts: ["number", "amount", "quality", "percentage"], ans: 0, exp: "'A large number of + N số nhiều đếm được' (international delegates and students)." },
+        { q: "10.", opts: ["Every", "Much", "Another", "Several"], ans: 3, exp: "'Several of + N số nhiều': một vài trong số (các loại hình nghệ thuật truyền thống)." },
+        { q: "11.", opts: ["standard", "chance", "threat", "waste"], ans: 1, exp: "'chance': cơ hội (a rare chance: cơ hội hiếm có)." },
+        { q: "12.", opts: ["solidarity", "pollution", "drought", "soot"], ans: 0, exp: "'solidarity': tình đoàn kết (regional solidarity: tình đoàn kết khu vực)." }
       ]
     },
     {
       title: "Leaflet 8: POLLUTION",
       text: "(7) ______ environmental experts, pollution is one of the biggest threats to our planet's future. New technologies (8) ______ with potential solutions, but they often generate harmful waste and emissions in the process. The (9) ______ of carbon dioxide in the atmosphere has significantly increased, leading to global warming and climate change. (10) ______ pollutants, such as plastic and toxic chemicals, are also accumulating in oceans and landfills, further harming (11) ______. Pollution, as a critical environmental (12) ______, is endangering both biodiversity and human health. The planet’s well-being requires immediate global efforts to reduce pollution and ensure a sustainable future for all.",
       qs: [
-        { q: "7.", opts: ["According to", "Thanks to", "On behalf of", "Irrespective of"], ans: 0 },
-        { q: "8.", opts: ["go up", "stand by", "come up", "turn in"], ans: 2 },
-        { q: "9.", opts: ["amount", "percentage", "item", "number"], ans: 0 },
-        { q: "10.", opts: ["Some", "Other", "The others", "another"], ans: 1 },
-        { q: "11.", opts: ["conditions", "connectors", "systems", "ecosystems"], ans: 3 },
-        { q: "12.", opts: ["issue", "concern", "news", "standard"], ans: 0 }
+        { q: "7.", opts: ["According to", "Thanks to", "On behalf of", "Irrespective of"], ans: 0, exp: "'According to': theo như (theo các chuyên gia môi trường)." },
+        { q: "8.", opts: ["go up", "stand by", "come up", "turn in"], ans: 2, exp: "'come up with': nảy ra, đưa ra (các giải pháp tiềm năng)." },
+        { q: "9.", opts: ["amount", "percentage", "item", "number"], ans: 0, exp: "'The amount of + N không đếm được' (carbon dioxide là danh từ không đếm được)." },
+        { q: "10.", opts: ["Some", "Other", "The others", "another"], ans: 1, exp: "'Other + N số nhiều': các chất gây ô nhiễm khác (Other pollutants)." },
+        { q: "11.", opts: ["conditions", "connectors", "systems", "ecosystems"], ans: 3, exp: "'ecosystems': hệ sinh thái (gây hại thêm cho các hệ sinh thái)." },
+        { q: "12.", opts: ["issue", "concern", "news", "standard"], ans: 0, exp: "'environmental issue': vấn đề môi trường." }
       ]
     }
   ];
@@ -522,6 +522,7 @@
                 </label>
               `).join('')}
             </div>
+            <div class="feedback" id="gap-exp-${pi}-${qi}" style="display:none; color:#1e40af; background:#eff6ff; padding:6px 10px; border-radius:6px; margin-top:6px;"></div>
           </div>
         `).join('')}
       </div>
@@ -544,6 +545,9 @@
         } else if (sel) {
           document.getElementById(`gap-lbl-${pi}-${qi}-${sel.value}`).classList.add('wrong-ans');
         }
+        const expEl = document.getElementById(`gap-exp-${pi}-${qi}`);
+        expEl.style.display = 'block';
+        expEl.innerHTML = `<strong>Giải thích:</strong> ${q.exp}`;
       });
     });
     const res = document.getElementById('gap-result');
