@@ -529,8 +529,10 @@
   ];
 
   function renderGap() {
+    shuffleArray(gapPassages); // Đảo thứ tự 8 bài đọc mỗi lần mở/làm lại
     document.getElementById('gap-result').style.display = 'none';
     const c = document.getElementById('gap-container');
+    ...
     c.innerHTML = gapPassages.map((p, pi) => `
       <div style="margin-bottom: 24px;">
         <h3>${p.title}</h3>
