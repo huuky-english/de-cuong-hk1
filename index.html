@@ -361,12 +361,28 @@
     }
   ];
 
-  const letters = ['A', 'B', 'C', 'D'];
+ const letters = ['A', 'B', 'C', 'D'];
+
+  // Hàm đảo ngẫu nhiên thứ tự đáp án A, B, C, D và tự cập nhật lại vị trí đáp án đúng
+  function shuffleQuestionOptions(item) {
+    const pairs = item.opts.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.ans
+    }));
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    }
+    item.opts = pairs.map(p => p.text);
+    item.ans = pairs.findIndex(p => p.isCorrect);
+  }
 
   function renderMCQ(containerId, prefix, data, resId) {
     document.getElementById(resId).style.display = 'none';
     const c = document.getElementById(containerId);
-    c.innerHTML = data.map((item, i) => `
+    c.innerHTML = data.map((item, i) => {
+      shuffleQuestionOptions(item);
+      return `
       <div class="q-item">
         <div><strong>${item.num}</strong></div>
         <div style="margin: 6px 0 10px 12px; font-weight: normal;">
@@ -381,7 +397,7 @@
           `).join('')}
         </div>
       </div>
-    `).join('');
+    `}).join('');
   }
 
   function checkMCQ(prefix, data, resId) {
