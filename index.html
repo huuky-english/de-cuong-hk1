@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Cương Ôn Tập CK1 - Tiếng Anh 11 (Global Success)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #16a34a;
+      --wrong: #dc2626;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px 60px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+      justify-content: center;
+    }
+    .tab-btn {
+      padding: 10px 18px; border: none; border-radius: 8px;
+      background: #e2e8f0; color: var(--text); font-weight: 600;
+      cursor: pointer; transition: 0.2s; font-size: 0.95rem;
+    }
+    .tab-btn:hover { background: #cbd5e1; }
+    .tab-btn.active { background: var(--primary); color: white; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .card h3 { color: #0f172a; font-size: 1.05rem; margin: 16px 0 8px; }
+    .q-item {
+      padding: 12px 0; border-bottom: 1px dashed #e2e8f0;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .wf-input {
+      padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 6px;
+      font-size: 0.95rem; width: 170px; outline: none;
+    }
+    .wf-input:focus { border-color: var(--primary); }
+    .options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px; margin-top: 8px;
+    }
+    .opt-label {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+      transition: 0.15s; background: #f8fafc;
+    }
+    .opt-label:hover { background: #eff6ff; border-color: var(--primary); }
+    .opt-label.correct-ans { background: #dcfce7; border-color: var(--correct); color: #166534; font-weight: 600; }
+    .opt-label.wrong-ans { background: #fee2e2; border-color: var(--wrong); color: #991b1b; }
+    .btn-action {
+      background: var(--primary); color: white; border: none;
+      padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; margin-top: 12px; margin-right: 10px;
+    }
+    .btn-action:hover { background: var(--primary-dark); }
+    .btn-reset { background: #64748b; }
+    .btn-reset:hover { background: #475569; }
+    .result-box {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px;
+      background: #eff6ff; border-left: 4px solid var(--primary);
+      font-weight: 600; display: none;
+    }
+    .passage {
+      background: #f8fafc; border-left: 4px solid #3b82f6;
+      padding: 14px 16px; border-radius: 6px; margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .feedback { font-size: 0.88rem; margin-top: 4px; font-weight: 600; }
+    .ok { color: var(--correct); }
+    .err { color: var(--wrong); }
+    .note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .unit-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+    .unit-box h4 { margin: 0 0 6px; color: var(--primary); }
+    .unit-box ul { margin: 0; padding-left: 18px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KỲ 1 - TIẾNG ANH 11</h1>
+  <p>Tương tác trực tuyến • Tự động chấm điểm • Bám sát Unit 1 – Unit 5</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab-theory', this)">Tóm tắt Ngữ pháp</button>
+    <button class="tab-btn" onclick="showTab('tab-wf', this)">Phần 1: Word Formation (25 câu)</button>
+    <button class="tab-btn" onclick="showTab('tab-arr', this)">Phần 2: Sắp xếp câu (8 câu)</button>
+    <button class="tab-btn" onclick="showTab('tab-gap', this)">Phần 3: Đọc điền khuyết (8 bài)</button>
+  </div>
+
+  <!-- TAB 1: TÓM TẮT LÝ THUYẾT -->
+  <div id="tab-theory" class="section active">
+    <div class="card">
+      <h2>Hệ thống Ngữ pháp Trọng tâm (Units 1 – 5)</h2>
+      <div class="note-grid">
+        <div class="unit-box">
+          <h4>Unit 1: Past Simple vs. Present Perfect</h4>
+          <ul>
+            <li><b>Quá khứ đơn:</b> yesterday, last night/week, ... ago, in 1999, when I was a child.</li>
+            <li><b>Hiện tại hoàn thành:</b> just, ever, never, already, yet, for, since, so far, recently, up to now.</li>
+          </ul>
+        </div>
+        <div class="unit-box">
+          <h4>Unit 2: Modal Verbs</h4>
+          <ul>
+            <li>So sánh cách dùng <b>must</b> (bắt buộc chủ quan), <b>have to</b> (bắt buộc khách quan) và <b>should</b> (lời khuyên).</li>
+          </ul>
+        </div>
+        <div class="unit-box">
+          <h4>Unit 4: Gerunds (Danh động từ V-ing)</h4>
+          <ul>
+            <li>Làm chủ ngữ: <i>Travelling is my hobby.</i></li>
+            <li>Sau <i>to be</i>: <i>His interest is swimming.</i></li>
+            <li>Sau <i>like, enjoy, suggest, avoid...</i></li>
+            <li>Sau giới từ: <i>good at baking.</i></li>
+          </ul>
+        </div>
+        <div class="unit-box">
+          <h4>Unit 5: Participle Clauses</h4>
+          <ul>
+            <li><b>Hiện tại phân từ (V-ing):</b> nghĩa chủ động (lý do / 2 hành động đồng thời).</li>
+            <li><b>Quá khứ phân từ (V3/ed):</b> nghĩa bị động (lý do / điều kiện).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: WORD FORMATION -->
+  <div id="tab-wf" class="section">
+    <div class="card">
+      <h2>1. Give the correct form of the given words</h2>
+      <div id="wf-container"></div>
+      <button class="btn-action" onclick="checkWF()">Chấm điểm Phần 1</button>
+      <button class="btn-action btn-reset" onclick="resetWF()">Làm lại</button>
+      <div id="wf-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ARRANGEMENT -->
+  <div id="tab-arr" class="section">
+    <div class="card">
+      <h2>2. Choose the best arrangement of utterances or sentences</h2>
+      <div id="arr-container"></div>
+      <button class="btn-action" onclick="checkMCQ('arr', arrData, 'arr-result')">Chấm điểm Phần 2</button>
+      <button class="btn-action btn-reset" onclick="renderMCQ('arr-container', 'arr', arrData, 'arr-result')">Làm lại</button>
+      <div id="arr-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: GAP FILL -->
+  <div id="tab-gap" class="section">
+    <div class="card">
+      <h2>3. Gap Fill Passages & Leaflets</h2>
+      <div id="gap-container"></div>
+      <button class="btn-action" onclick="checkGap()">Chấm điểm toàn bộ Phần 3</button>
+      <button class="btn-action btn-reset" onclick="renderGap()">Làm lại</button>
+      <div id="gap-result" class="result-box"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // DATA: WORD FORMATION (25 câu)
+  const wfData = [
+    { q: "1. Eating a ________ diet is good for your health.", w: "BALANCE", a: ["balanced"] },
+    { q: "2. There is often a ________ between parents and children about clothes.", w: "AGREE", a: ["disagreement"] },
+    { q: "3. Thank you for your active ________ in our project.", w: "PARTICIPATE", a: ["participation"] },
+    { q: "4. Smoke from factories is one cause of air ________.", w: "POLLUTE", a: ["pollution"] },
+    { q: "5. Parks and clean air make a city more ________ for its people.", w: "LIVE", a: ["liveable", "livable"] },
+    { q: "6. Planting trees is good for the ________ health of a city.", w: "ENVIRONMENT", a: ["environmental"] },
+    { q: "7. The city is trying to use water more ________.", w: "EFFICIENT", a: ["efficiently"] },
+    { q: "8. Black carbon is a dangerous air ________.", w: "POLLUTE", a: ["pollutant"] },
+    { q: "9. The doctor said that early ________ is very important.", w: "TREAT", a: ["treatment"] },
+    { q: "10. Winning the youth competition was an ________ experience for us.", w: "FORGET", a: ["unforgettable"] },
+    { q: "11. What are the ________ of cutting down too many trees?", w: "CONSEQUENT", a: ["consequences"] },
+    { q: "12. Exercise helps you build muscle ________.", w: "STRONG", a: ["strength"] },
+    { q: "13. Children should learn to show respect for different ________.", w: "BELIEVE", a: ["beliefs"] },
+    { q: "14. The ________ of our city has been very fast in recent years.", w: "DEVELOP", a: ["development"] },
+    { q: "15. Scientists need ________ information about climate change.", w: "RELY", a: ["reliable"] },
+    { q: "16. The government supports ________ development in remote areas.", w: "REGION", a: ["regional"] },
+    { q: "17. More than 500 young ________ from ASEAN countries joined the camp.", w: "PARTICIPATE", a: ["participants"] },
+    { q: "18. Thanks to the volunteers’ ________, the event was a great success.", w: "CONTRIBUTE", a: ["contribution", "contributions"] },
+    { q: "19. Carbon dioxide ________ from cars are increasing every year.", w: "EMIT", a: ["emissions"] },
+    { q: "20. We should use more ________ energy, such as solar and wind power.", w: "RENEW", a: ["renewable"] },
+    { q: "21. Good ________ is the key to solving family disagreements.", w: "COMMUNICATE", a: ["communication"] },
+    { q: "22. Many countries are investing in ________ urban development.", w: "SUSTAIN", a: ["sustainable"] },
+    { q: "23. Environmental ________ has increased among teenagers in recent years.", w: "AWARE", a: ["awareness"] },
+    { q: "24. Regular exercise has many ________ effects on our health.", w: "BENEFIT", a: ["beneficial"] },
+    { q: "25. ASEAN aims for long-term peace and economic ________.", w: "PROSPER", a: ["prosperity"] }
+  ];
+
+  function renderWF() {
+    const c = document.getElementById('wf-container');
+    c.innerHTML = wfData.map((item, i) => `
+      <div class="q-item">
+        <div>${item.q.replace('________', `<input type="text" class="wf-input" id="wf-${i}" placeholder="(${item.w})">`)} <strong>(${item.w})</strong></div>
+        <div class="feedback" id="wf-fb-${i}"></div>
+      </div>
+    `).join('');
+  }
+
+  function checkWF() {
+    let score = 0;
+    wfData.forEach((item, i) => {
+      const val = document.getElementById(`wf-${i}`).value.trim().toLowerCase();
+      const fb = document.getElementById(`wf-fb-${i}`);
+      if (item.a.includes(val)) {
+        score++;
+        fb.innerHTML = `<span class="ok">✔ Chính xác!</span>`;
+      } else {
+        fb.innerHTML = `<span class="err">✘ Đáp án đúng: ${item.a[0]}</span>`;
+      }
+    });
+    const res = document.getElementById('wf-result');
+    res.style.display = 'block';
+    res.textContent = `Kết quả Phần 1: ${score} / ${wfData.length} câu đúng (${((score/wfData.length)*10).toFixed(1)} điểm)`;
+  }
+
+  function resetWF() {
+    renderWF();
+    document.getElementById('wf-result').style.display = 'none';
+  }
+
+  // DATA: ARRANGEMENT (8 câu)
+  const arrData = [
+    { q: "Question 1: Dear Sam, a. Last weekend, our class joined an online workshop on global warming and energy saving. b. The speaker explained how small habits, like turning off lights, can reduce emissions over time. c. I was glad to read your post about students taking action on climate change. d. We also planned a school campaign to encourage students to bring reusable bottles. e. Hope we can share more ideas soon. Best wishes, Nam", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"], ans: 3 },
+    { q: "Question 2: a. These efforts include saving electricity, reducing daily waste, and using public transport more often. b. As a result, greenhouse gas emissions can gradually decrease over time. c. Many local communities are promoting greener lifestyles to protect the climate. d. This shows that personal choices can make a real difference in addressing global warming. e. Encouraged by schools, families are also learning to choose products that create less pollution.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 1 },
+    { q: "Question 3: Dear Emma, a. I was happy to hear about your environmental project at school. b. Last week, our class joined a climate awareness workshop online. c. I recently read your post about global warming and student action. d. It helped us learn how small actions can reduce energy waste. e. Hope we can exchange more ideas on green living soon. Best wishes, Linh", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – b – d – e"], ans: 3 },
+    { q: "Question 4: a. These actions include saving electricity and reducing daily waste. b. As a result, greenhouse gas emissions can be reduced over time. c. Many individuals are changing their lifestyles to protect the climate. d. This shows that personal choices matter in addressing global warming. e. Such efforts are encouraged by schools and local communities.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 1 },
+    { q: "Question 5: Dear Emma, a. Many ASEAN schools are now using virtual classrooms to connect students across the region. b. I’m really impressed by your idea for a project on digital learning. c. Last week, I joined an online workshop with friends from Thailand and Indonesia. d. It showed me how technology can make lessons more interactive and exciting. e. Hope your group presentation turns out great! Best regards, Linh", opts: ["b – a – c – d – e", "b – c – a – e – d", "e – a – c – b – d", "c – a – d – b – e"], ans: 0 },
+    { q: "Question 6: a. This progress demonstrates ASEAN’s long-term commitment to improving the quality of life for its people. b. These projects focus on digital transport, green energy, and more efficient public services. c. As a result, many cities are gradually becoming safer, cleaner, and more convenient for daily life. d. Vietnam has actively joined ASEAN programmes that aim to build smart and sustainable cities. e. As countries exchange data and technical experience, regional urban challenges become easier to address.", opts: ["b – e – c – a – d", "c – a – e – b – d", "a – b – c – e – d", "d – b – e – c – a"], ans: 3 },
+    { q: "Question 7: Hi Gemma, a. It's really exciting to try cooking new dishes from Asia, but I'm a bit busy right now, so I'm focusing on perfecting my Italian pasta dishes for now. b. But it was fun to read through the recipes. c. Thanks also for the tip about the food blogs with authentic Asian recipes — they're way better than the ones I've been following. d. Thanks so much for the Asian recipe book you sent me last week. e. You know, we should cook together sometime. What do you think? Write back soon. Billy", opts: ["d-b-a-c-e", "d-a-b-c-e", "a-d-b-c-e", "a-c-d-b-e"], ans: 0 },
+    { q: "Question 8: a. Strong communication skills are also essential, as they allow leaders to explain ideas clearly and motivate others. b. Therefore, developing leadership skills is necessary for success in both personal life and professional careers. c. A good leader can plan carefully and guide a team toward achieving goals. d. In addition, leaders must be flexible and open to new solutions, since unexpected situations often occur. e. In today’s fast-changing world, leadership skills are very important because they help people manage challenges effectively.", opts: ["c – b – a – e – d", "c – a – b – e – d", "e – d – c – a – b", "e – c – a – d – b"], ans: 3 }
+  ];
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  function renderMCQ(containerId, prefix, data, resId) {
+    document.getElementById(resId).style.display = 'none';
+    const c = document.getElementById(containerId);
+    c.innerHTML = data.map((item, i) => `
+      <div class="q-item">
+        <div><strong>${item.q}</strong></div>
+        <div class="options">
+          ${item.opts.map((opt, j) => `
+            <label class="opt-label" id="${prefix}-lbl-${i}-${j}">
+              <input type="radio" name="${prefix}-${i}" value="${j}">
+              <span><b>${letters[j]}.</b> ${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function checkMCQ(prefix, data, resId) {
+    let score = 0;
+    data.forEach((item, i) => {
+      const sel = document.querySelector(`input[name="${prefix}-${i}"]:checked`);
+      item.opts.forEach((_, j) => {
+        const lbl = document.getElementById(`${prefix}-lbl-${i}-${j}`);
+        lbl.classList.remove('correct-ans', 'wrong-ans');
+        if (j === item.ans) lbl.classList.add('correct-ans');
+      });
+      if (sel && parseInt(sel.value) === item.ans) {
+        score++;
+      } else if (sel) {
+        document.getElementById(`${prefix}-lbl-${i}-${sel.value}`).classList.add('wrong-ans');
+      }
+    });
+    const res = document.getElementById(resId);
+    res.style.display = 'block';
+    res.textContent = `Kết quả: ${score} / ${data.length} câu đúng (${((score/data.length)*10).toFixed(1)} điểm)`;
+  }
+
+  // DATA: GAP FILL (8 bài)
+  const gapPassages = [
+    {
+      title: "Passage 1: Life in South Korea",
+      text: "Life in South Korea is a fascinating blend of modern technology and traditional culture. The country is known for its (1)______, where cities like Seoul are bustling with people. In recent years, there has been a growing interest in Korean culture globally, thanks to K-pop, Korean dramas, and cuisine. (2)______ in a café, enjoying a cup of (3)______ tea, you can feel the harmony between old and new. South Koreans place great importance on education, and students often spend long hours preparing for exams. I hope (4)______ South Korea someday to explore its rich history and vibrant cities. Last week, I (5)______ a decision to study Korean, believing it will help me better understand the culture. Many people move to Seoul (6)______ better job opportunities, increasing the competition.",
+      qs: [
+        { q: "1.", opts: ["life fast-paced urban", "fast-paced life urban", "urban life fast-paced", "fast-paced urban life"], ans: 3 },
+        { q: "2.", opts: ["To sit", "Sat", "Sitting", "Sit"], ans: 2 },
+        { q: "3.", opts: ["traditional", "tradition", "traditionally", "traditions"], ans: 0 },
+        { q: "4.", opts: ["visiting", "to visit", "visit", "to visiting"], ans: 1 },
+        { q: "5.", opts: ["have made", "make", "made", "will make"], ans: 2 },
+        { q: "6.", opts: ["for", "from", "by", "on"], ans: 0 }
+      ]
+    },
+    {
+      title: "Passage 2: Life in Singapore",
+      text: "Life in Singapore is a remarkable mix of green spaces and modern skyscrapers. The city-state is famous for its (1)______, where clean streets are lined with tropical trees. In recent years, there has been a growing interest in Singaporean tourism globally, thanks to its gardens, food centers, and safety. (2)______ through Marina Bay, admiring the glowing skyline (3)______ night, you can feel the harmony between nature and technology. Residents place great value on discipline, and local students often spend long hours preparing for national exams. I want (4)______ Singapore next year to explore its diverse neighborhoods. Every morning, my uncle (5)______ a habit of jogging around the park to stay healthy. Many young workers move there for international career opportunities in a (6)______ environment.",
+      qs: [
+        { q: "1.", opts: ["life peaceful urban", "peaceful urban life", "urban life peaceful", "peaceful life urban"], ans: 1 },
+        { q: "2.", opts: ["To walk", "Walked", "Walking", "Walk"], ans: 2 },
+        { q: "3.", opts: ["on", "at", "from", "by"], ans: 1 },
+        { q: "4.", opts: ["visiting", "visit", "to visiting", "to visit"], ans: 3 },
+        { q: "5.", opts: ["makes", "made", "make", "making"], ans: 0 },
+        { q: "6.", opts: ["innovate", "innovation", "innovative", "innovatively"], ans: 2 }
+      ]
+    },
+    {
+      title: "Passage 3: Green Living in Viet Nam",
+      text: "Green living in Viet Nam is becoming a meaningful trend among teenagers and urban families. Many coastal towns are known for their (1)______, where bamboo bags and glass bottles are widely used. In recent years, there has been a growing interest in climate action locally, thanks to school clubs, media campaigns, and youth projects. (2)______ in solar-powered classrooms, students can enjoy cooler spaces while cutting down on electricity bills. Vietnamese youth place great importance (3)______ protecting nature, and volunteers often spend weekends cleaning local beaches. They should avoid (4)______ single-use plastics during outdoor festivals. Last Sunday, our class (5)______ a decision to plant fifty mangrove trees. Many students join eco-clubs for a cleaner and more (6)______ future for their hometowns.",
+      qs: [
+        { q: "1.", opts: ["communities eco-friendly coastal", "coastal communities eco-friendly", "eco-friendly coastal communities", "eco-friendly communities coastal"], ans: 2 },
+        { q: "2.", opts: ["Built", "Building", "To build", "Build"], ans: 0 },
+        { q: "3.", opts: ["on", "with", "of", "at"], ans: 0 },
+        { q: "4.", opts: ["to use", "use", "using", "to using"], ans: 2 },
+        { q: "5.", opts: ["make", "makes", "made", "making"], ans: 2 },
+        { q: "6.", opts: ["sustain", "sustainability", "sustainably", "sustainable"], ans: 3 }
+      ]
+    },
+    {
+      title: "Passage 4: Traditional Festivals in Thailand",
+      text: "Traditional festivals in Thailand are a lively blend of ancient beliefs and modern celebrations. The country is well known for its (1)______, where colorful lanterns and joyful parades fill the streets. In recent years, there has been a growing interest in Thai culture globally, thanks to Songkran, street food, and hospitality. (2)______ in the evening breeze, watching floating lanterns rise into the sky, you can sense the peace of the moment. Local people place great importance on family bonds, and younger generations often spend holidays visiting elder relatives. Tourists always enjoy (3)______ local markets to taste fresh tropical fruits. Every April, Thailand (4)______ thousands of international guests for the water festival. Many travelers fly (5)______ Bangkok for authentic cultural experiences and (6)______ memories.",
+      qs: [
+        { q: "1.", opts: ["cultural vibrant festivals", "vibrant cultural festivals", "festivals vibrant cultural", "vibrant festivals cultural"], ans: 1 },
+        { q: "2.", opts: ["Standing", "Stood", "To stand", "Stand"], ans: 0 },
+        { q: "3.", opts: ["to explore", "explore", "to exploring", "exploring"], ans: 3 },
+        { q: "4.", opts: ["welcomed", "welcome", "welcomes", "welcoming"], ans: 2 },
+        { q: "5.", opts: ["from", "on", "to", "by"], ans: 2 },
+        { q: "6.", opts: ["forget", "forgetful", "unforgettably", "unforgettable"], ans: 3 }
+      ]
+    },
+    {
+      title: "Leaflet 5: BUILDING A ZERO-CARBON FUTURE",
+      text: "(7) ______ the serious threats of rising sea levels and extreme weather, governments across Southeast Asia are taking urgent action to protect coastal communities. Local youth groups have also (8) ______ practical workshops on solar energy and waste sorting to engage high school students. The (9) ______ of households switching to renewable energy sources has grown steadily over the past five years, helping lower urban carbon emissions. (10) ______ city dwellers who cannot install solar panels on their roofs can still save electricity by using energy-saving appliances and public transport. Climate change is no longer a distant (11) ______; it is already damaging rice crops and freshwater supplies across the Mekong Delta. Working together with a strong sense of (12) ______ is the only way to secure a clean and liveable planet for future generations.",
+      qs: [
+        { q: "7.", opts: ["In spite of", "In view of", "On behalf of", "Instead of"], ans: 1 },
+        { q: "8.", opts: ["set up", "given off", "run out", "turned down"], ans: 0 },
+        { q: "9.", opts: ["amount", "level", "number", "quality"], ans: 2 },
+        { q: "10.", opts: ["Another", "Every", "Much", "Many"], ans: 3 },
+        { q: "11.", opts: ["habitat", "pollutant", "footprint", "threat"], ans: 3 },
+        { q: "12.", opts: ["emission", "consequence", "responsibility", "deforestation"], ans: 2 }
+      ]
+    },
+    {
+      title: "Leaflet 6: JOIN THE ASEAN YOUTH VOLUNTEER PROGRAMME",
+      text: "(7) ______ regional youth cooperation, the ASEAN Youth Volunteer Programme welcomes active students from all ten member states every year. During the two-week camp, young leaders will (8) ______ community projects that support rural education and local heritage conservation. A large (9) ______ of cultural activities, including traditional bamboo dancing and folk music workshops, will be organized to strengthen friendship. (10) ______ participant is encouraged to share their country’s unique customs while learning to respect regional diversity. Taking part in this exchange programme is a valuable (11) ______ to develop leadership and teamwork skills. Together, we can build lasting bonds and promote mutual (12) ______ across Southeast Asia.",
+      qs: [
+        { q: "7.", opts: ["In spite of", "Thanks to", "Instead of", "On account of"], ans: 1 },
+        { q: "8.", opts: ["carry out", "give off", "run out", "turn off"], ans: 0 },
+        { q: "9.", opts: ["amount", "number", "level", "little"], ans: 1 },
+        { q: "10.", opts: ["Many", "Other", "Each", "Some"], ans: 2 },
+        { q: "11.", opts: ["pollutant", "opportunity", "emission", "consequence"], ans: 1 },
+        { q: "12.", opts: ["understanding", "deforestation", "erosion", "footprint"], ans: 0 }
+      ]
+    },
+    {
+      title: "Leaflet 7: CELEBRATING ASEAN CULTURAL DIVERSITY",
+      text: "(7) ______ the differences in language and traditions, ASEAN nations share a common vision of peace, harmony, and sustainable development. This autumn, our school will (8) ______ a regional cultural festival to celebrate Viet Nam’s active role in the community. A large (9) ______ of international delegates and high school students are expected to join the live performances and food stalls. (10) ______ of the traditional art forms, such as shadow puppetry from Indonesia and water puppetry from Viet Nam, will be introduced on the main stage. Attending this vibrant event offers young people a rare (11) ______ to step out of their comfort zone and make global friends. By working together, we help strengthen regional (12) ______ for a brighter future.",
+      qs: [
+        { q: "7.", opts: ["Because of", "Thanks to", "Despite", "In view of"], ans: 2 },
+        { q: "8.", opts: ["put on", "put out", "take in", "cut down"], ans: 0 },
+        { q: "9.", opts: ["number", "amount", "quality", "percentage"], ans: 0 },
+        { q: "10.", opts: ["Every", "Much", "Another", "Several"], ans: 3 },
+        { q: "11.", opts: ["standard", "chance", "threat", "waste"], ans: 1 },
+        { q: "12.", opts: ["solidarity", "pollution", "drought", "soot"], ans: 0 }
+      ]
+    },
+    {
+      title: "Leaflet 8: POLLUTION",
+      text: "(7) ______ environmental experts, pollution is one of the biggest threats to our planet's future. New technologies (8) ______ with potential solutions, but they often generate harmful waste and emissions in the process. The (9) ______ of carbon dioxide in the atmosphere has significantly increased, leading to global warming and climate change. (10) ______ pollutants, such as plastic and toxic chemicals, are also accumulating in oceans and landfills, further harming (11) ______. Pollution, as a critical environmental (12) ______, is endangering both biodiversity and human health. The planet’s well-being requires immediate global efforts to reduce pollution and ensure a sustainable future for all.",
+      qs: [
+        { q: "7.", opts: ["According to", "Thanks to", "On behalf of", "Irrespective of"], ans: 0 },
+        { q: "8.", opts: ["go up", "stand by", "come up", "turn in"], ans: 2 },
+        { q: "9.", opts: ["amount", "percentage", "item", "number"], ans: 0 },
+        { q: "10.", opts: ["Some", "Other", "The others", "another"], ans: 1 },
+        { q: "11.", opts: ["conditions", "connectors", "systems", "ecosystems"], ans: 3 },
+        { q: "12.", opts: ["issue", "concern", "news", "standard"], ans: 0 }
+      ]
+    }
+  ];
+
+  function renderGap() {
+    document.getElementById('gap-result').style.display = 'none';
+    const c = document.getElementById('gap-container');
+    c.innerHTML = gapPassages.map((p, pi) => `
+      <div style="margin-bottom: 24px;">
+        <h3>${p.title}</h3>
+        <div class="passage">${p.text}</div>
+        ${p.qs.map((q, qi) => `
+          <div class="q-item">
+            <strong>Question ${q.q}</strong>
+            <div class="options">
+              ${q.opts.map((opt, oi) => `
+                <label class="opt-label" id="gap-lbl-${pi}-${qi}-${oi}">
+                  <input type="radio" name="gap-${pi}-${qi}" value="${oi}">
+                  <span><b>${letters[oi]}.</b> ${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function checkGap() {
+    let score = 0, total = 0;
+    gapPassages.forEach((p, pi) => {
+      p.qs.forEach((q, qi) => {
+        total++;
+        const sel = document.querySelector(`input[name="gap-${pi}-${qi}"]:checked`);
+        q.opts.forEach((_, oi) => {
+          const lbl = document.getElementById(`gap-lbl-${pi}-${qi}-${oi}`);
+          lbl.classList.remove('correct-ans', 'wrong-ans');
+          if (oi === q.ans) lbl.classList.add('correct-ans');
+        });
+        if (sel && parseInt(sel.value) === q.ans) {
+          score++;
+        } else if (sel) {
+          document.getElementById(`gap-lbl-${pi}-${qi}-${sel.value}`).classList.add('wrong-ans');
+        }
+      });
+    });
+    const res = document.getElementById('gap-result');
+    res.style.display = 'block';
+    res.textContent = `Kết quả Phần 3: ${score} / ${total} câu đúng (${((score/total)*10).toFixed(1)} điểm)`;
+  }
+
+  // Init
+  renderWF();
+  renderMCQ('arr-container', 'arr', arrData, 'arr-result');
+  renderGap();
+</script>
+</body>
+</html>
